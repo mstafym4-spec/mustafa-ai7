@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="مصطفى AI لتصميم البوسترات بالذكاء الاصطناعي">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>مصطفى AI</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">M</div>
+    <div><strong>مصطفى AI</strong><small>استوديو التصميم الذكي</small></div>
+    <button id="accountBtn" class="ghost">دخول / حساب</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">صمّم فكرتك بطريقتك</span>
+      <h1>حوّل صورك إلى<br><em>تصاميم استثنائية</em></h1>
+      <p>ارفع صورة، اكتب فكرتك، واختر نوع التصميم.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>1. اختر نوع التصميم</h2><span class="step">01</span></div>
+      <div class="categories" id="categories">
+        <button class="category active" data-category="بوستر مخصص">✨<span>مخصص</span></button>
+        <button class="category" data-category="بطاقة مباراة">⚽<span>مباراة</span></button>
+        <button class="category" data-category="عقد زواج">💍<span>عقد زواج</span></button>
+        <button class="category" data-category="تخرج">🎓<span>تخرج</span></button>
+        <button class="category" data-category="بوستر حسيني">🖤<span>حسيني</span></button>
+        <button class="category" data-category="بوستر زواج">🌹<span>زواج</span></button>
+        <button class="category" data-category="تغيير الخلفية">🖼️<span>الخلفية</span></button>
+      </div>
+
+      <div class="section-head"><h2>2. ارفع الصورة</h2><span class="step">02</span></div>
+      <label class="upload" for="imageInput">
+        <input id="imageInput" type="file" accept="image/*">
+        <span class="upload-icon">＋</span>
+        <strong>اضغط لاختيار صورة</strong>
+        <small>JPG أو PNG أو WEBP</small>
+      </label>
+      <div id="imagePreview" class="image-preview hidden">
+        <img id="sourceImage" alt="معاينة الصورة المرفوعة">
+        <button id="removeImage" class="remove">حذف الصورة</button>
+      </div>
+
+      <div class="section-head"><h2>3. صف التصميم الذي تريده</h2><span class="step">03</span></div>
+      <textarea id="prompt" rows="4" placeholder="مثال: بوستر تخرج أنيق، خلفية جامعة، ألوان كحلية وذهبية، إضاءة سينمائية..."></textarea>
+      <div class="fields">
+        <label>المقاس
+          <select id="ratio">
+            <option value="4:5">عمودي 4:5 — منشورات</option>
+            <option value="9:16">قصة 9:16</option>
+            <option value="1:1">مربع 1:1</option>
+            <option value="16:9">أفقي 16:9</option>
+          </select>
+        </label>
+        <label>لون التصميم
+          <select id="mood">
+            <option value="حسب الوصف">حسب الوصف</option>
+            <option value="كحلي وذهبي">كحلي وذهبي</option>
+            <option value="أسود وذهبي">أسود وذهبي</option>
+            <option value="أبيض وفضي">أبيض وفضي</option>
+            <option value="ألوان هادئة">ألوان هادئة</option>
+          </select>
+        </label>
+      </div>
+      <label class="toggle"><input type="checkbox" id="lockText" checked><span>حاول تثبيت النص عند إعادة التصميم</span></label>
+      <button id="generateBtn" class="primary">✦ توليد التصميم</button>
+      <p id="status" class="status" role="status">ارفع صورة واكتب وصفك للبدء.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>معاينة التصميم</h2><span class="step">04</span></div>
+      <div id="resultArea" class="result-area">
+        <div id="emptyResult"><span>✧</span><strong>سيظهر تصميمك هنا</strong><small>بعد اكتمال التوليد</small></div>
+        <img id="resultImage" class="hidden" alt="التصميم الناتج">
+      </div>
+      <div class="actions">
+        <button id="redesignBtn" class="secondary" disabled>↻ إعادة تصميم مختلف</button>
+        <button id="saveBtn" class="secondary" disabled>حفظ الصورة</button>
+        <button id="shareBtn" class="secondary" disabled>مشاركة</button>
+      </div>
+    </section>
+
+    <footer>© مصطفى الطفيلي — جميع الحقوق محفوظة</footer>
+  </main>
+
+  <dialog id="authDialog">
+    <form method="dialog" class="dialog-card">
+      <button class="close" aria-label="إغلاق">×</button>
+      <h2>حساب المستخدم</h2>
+      <p>سيتم ربط التسجيل وتسجيل الدخول بخدمة Supabase بعد إضافة إعدادات المشروع.</p>
+      <label>البريد الإلكتروني<input type="email" id="email" placeholder="name@example.com"></label>
+      <label>كلمة المرور<input type="password" id="password" placeholder="••••••••"></label>
+      <div class="auth-actions">
+        <button type="button" id="signInBtn" class="primary">تسجيل الدخول</button>
+        <button type="button" id="signUpBtn" class="secondary">إنشاء حساب</button>
+      </div>
+      <small id="authStatus" class="status">أضف إعدادات Supabase في app.js لتفعيل الحسابات.</small>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
