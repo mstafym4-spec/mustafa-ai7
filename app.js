@@ -1,7 +1,8 @@
-// إعدادات الربط: لا تضع مفاتيح API السرية هنا.
-const SUPABASE_URL = "";       // ضع رابط مشروع Supabase
-const SUPABASE_ANON_KEY = "";  // مفتاح anon/public فقط
-const GENERATE_API_URL = "";   // عنوان الخادم الآمن الخاص بتوليد الصور
+const SUPABASE_URL = "https://haevguhstqclacdagtfj.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_9oTtdlPJvLaAiOXlJ3aqCQ_vtuSLHfJ";
+
+const GENERATE_API_URL = "";
 
 const $ = (id) => document.getElementById(id);
 let selectedCategory = "بوستر مخصص";
